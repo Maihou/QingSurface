@@ -3,197 +3,163 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>QingSurface · Windows 桌面收纳与效率工具</title>
-    <meta
-      name="description"
-      content="用格子整理文件，把收集到的资料关联到日程。在线体验 QingSurface 的桌面、资料收集与截图标注。"
-    />
+    <title>QingSurface · Windows 桌面体验</title>
     <link rel="icon" href="assets/app.png" />
-    <link rel="preload" href="assets/dawn.jpg" as="image" />
-    <link rel="stylesheet" href="surface.css?v=lake2" />
-    <script src="surface.js?v=lake2" defer></script>
+    <link rel="stylesheet" href="surface.css?v=showcase" />
+    <script defer src="surface.js?v=showcase"></script>
   </head>
-  <body id="top">
+  <body class="welcome" id="home">
     <header>
-      <nav>
-        <a class="brand" href="#top"
-          ><img
-            width="36"
-            height="36"
-            src="assets/app.png"
-            alt=""
-          />QingSurface</a
-        >
-        <div id="links">
-          <a href="#desktop">桌面</a><a href="#collect">资料收集</a
-          ><a href="#tools">截图标注</a><a href="#gallery">实机一览</a
-          ><a href="https://github.com/Maihou/QingSurface">GitHub ↗</a>
-        </div>
-        <a class="primary" href="#download"><i class="win"></i>下载</a
-        ><button
-          id="menu"
-          aria-expanded="false"
-          aria-controls="links"
-          aria-label="导航菜单"
-        >
-          ☰
-        </button>
-      </nav>
+      <a class="brand" href="#home"
+        ><strong><img src="assets/app.png" alt="" />QingSurface</strong></a
+      >
+      <a class="features-link" href="#features">功能介绍</a>
+      <button id="returnDesk" hidden>回到桌面</button>
+      <button data-do="tools">工具箱</button>
+      <button data-do="guide">功能导览</button>
+      <button data-do="settings">个性化</button>
+      <a
+        href="https://github.com/Maihou/QingSurface"
+        target="_blank"
+        rel="noopener"
+        >GitHub ↗</a
+      >
+      <a
+        class="primary" aria-label="下载 Windows 版"
+        href="https://github.com/Maihou/QingSurface/releases/download/v1.3.4/QingSurface-1.3.4-Setup-x64.exe"
+        title="v1.3.4 · Windows 11 x64 · 84.2 MiB"
+        ><i class="win"></i>下载 Windows 版</a
+      >
     </header>
-    <main>
-      <section id="desktop">
-        <div class="intro">
-          <h1>桌面有序，思路不断。</h1>
-          <p>
-            把文件放进格子，把资料连到日程。<br />下次打开 Windows
-            桌面，接着上次的思路。
-          </p>
-          <div class="line">
-            <a
-              class="primary direct"
-              href="https://github.com/Maihou/QingSurface/releases/download/v1.3.4/QingSurface-1.3.4-Setup-x64.exe"
-              ><i class="win"></i>下载 Windows 版</a
-            ><a class="outline" href="#collect">在线体验 ↓</a>
-          </div>
+    <div id="stage">
+      <main inert aria-label="模拟 Windows 桌面">
+        <div id="shortcuts"></div>
+        <div id="loose"></div>
+        <div id="widgets">
+          <section id="workspace"></section>
+          <section id="apps"></section>
+          <section id="courses"></section>
+          <section id="calendar"></section>
+          <section id="files"></section>
+          <section id="notes"></section>
+          <section id="recent"></section>
         </div>
-        <div id="board">
-          <div class="pane files">
+        <aside id="route" aria-live="polite"></aside>
+        <div id="windows" hidden></div>
+      </main>
+
+      <footer inert>
+        <nav aria-label="任务栏"></nav>
+        <div class="system" aria-hidden="true">
+          ⌃　中　<svg viewBox="0 0 24 24">
+            <path
+              d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20h.1"
+            /></svg
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12" /></svg
+          ><svg viewBox="0 0 24 24">
+            <rect x="1" y="6" width="20" height="12" rx="3" />
+            <path d="M23 10v4M4 12h11" stroke-width="4" />
+          </svg>
+        </div>
+        <button id="clock" data-do="today"></button>
+      </footer>
+      <div id="setup">
+        <div class="setup-window">
+          <img src="assets/app.png" alt="" width="82" height="82" />
+          <h1>QingSurface</h1>
+          <p>桌面收纳与效率工具　·　1.3.4</p>
+          <button id="install"><span aria-live="polite">从安装开始</span></button>
+          <div class="setup-note">仅在网页中体验，不会更改你的电脑</div>
+        </div>
+        <a href="#features" class="discover"
+          >探索功能 <svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></svg
+        ></a>
+      </div>
+    </div>
+    <div id="features" role="region" aria-label="产品功能">
+      <div class="feature-wrap">
+        <h2>桌面上的文件，<br />各就各位。</h2>
+        <p class="lead">
+          把文件、文件夹和快捷方式放进格子。按名称或类型排序，也可以自己拖放。用完收起，只留一行标题。
+        </p>
+        <div class="exhibit" id="organizer">
+          <div id="sampleGrid">
             <div class="bar">
-              <span>▱　工作桌面</span
-              ><button
-                id="fold"
-                aria-label="折叠或展开格子"
+              <button
+                id="foldDemo"
                 aria-expanded="true"
+                aria-label="折叠项目资料"
               >
-                ⌃
-              </button>
+                <svg viewBox="0 0 24 24">
+                  <path d="m5 15 7-7 7 7" />
+                </svg></button
+              ><b>项目资料　4</b><span aria-hidden="true">···</span>
             </div>
-            <div id="files"></div>
+            <div id="sampleFiles"></div>
           </div>
-          <div class="pane cal">
-            <div class="bar">
-              <button id="prev" aria-label="上个月">‹</button><b id="month"></b
-              ><button id="next" aria-label="下个月">›</button>
-            </div>
-            <div id="days"></div>
-          </div>
-          <div class="pane note">
-            <div class="bar">待办清单 <span>✎</span></div>
-            <div id="checks"></div>
-            <form id="add">
-              <input
-                maxlength="26"
-                aria-label="新增待办"
-                placeholder="写一条待办…"
-                required
-              /><button aria-label="添加">＋</button>
-            </form>
-          </div>
+          <button id="switchGrid">折叠格子</button>
         </div>
-        <div class="dock"></div>
-        <div id="pop" hidden></div>
-      </section>
-      <section id="collect" class="wrap duo">
-        <div class="copy">
-          <small>01　/　资料收集</small>
-          <h2>今天收好的资料，<br />开会时直接打开。</h2>
-          <p>
-            试着为一场汇报收集素材，再把它们放进日历。回到桌面，点击标有圆点的日期就能找回。
-          </p>
-          <ol id="progress"></ol>
-          <button class="text" id="reset">↺　重新体验</button>
-        </div>
-        <div class="scene"><div id="demo"></div></div>
-      </section>
-      <section id="tools">
-        <div class="wrap duo">
+        <div class="split">
           <div class="copy">
-            <small>02　/　截图标注</small>
-            <h2>画下重点，<br />放进刚才的资料。</h2>
+            <h3>要找的，<br />就在手边。</h3>
             <p>
-              在图上拖动，给山峰画个圈，或用箭头指向小船。标好的图可以保存，也可以直接加入上面的资料。
+              桌面搜索能找到格子里的文件、日程和资料集。刚下载的文件、截图和复制过的文字，也能在最近项目里翻到。
             </p>
-            <button class="text" id="save">↓　保存标注图</button>
           </div>
-          <div class="studio">
-            <div class="bar">截图标注 <span>网页体验</span></div>
-            <canvas
-              width="1200"
-              height="620"
-              aria-label="山湖图片，拖动绘制标记"
-            ></canvas>
-            <div class="line" id="brush">
-              <button>椭圆</button><button>箭头</button><button>画笔</button
-              ><input
-                type="color"
-                aria-label="标注颜色"
-                value="#f56222"
-              /><button id="undo">撤销</button
-              ><button class="orange" id="attach">加入资料</button>
+          <div class="finder">
+            <div class="lookup">
+              <label
+                ><svg viewBox="0 0 24 24">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" /></svg
+                ><input type="search" aria-label="搜索示例资料" value="项目"
+              /></label>
+              <div id="matches"></div>
+              <div id="hitCount" aria-live="polite"></div>
             </div>
           </div>
         </div>
-      </section>
-      <section id="gallery" class="wrap">
-        <small>03　/　客户端实机</small>
-        <h2>看看它在 Windows 上的样子。</h2>
-        <div class="line" id="tabs"></div>
-        <figure>
-          <button id="zoom" aria-label="放大实机截图">
-            <img id="shot" alt="" />
-          </button>
-          <figcaption></figcaption>
-        </figure>
-      </section>
-      <section id="download">
-        <div class="wrap duo">
-          <div>
-            <img width="76" src="assets/app.png" alt="" />
-            <h2>下载 QingSurface</h2>
-            <p>
-              v1.3.4　·　Windows 11 x64　·　84.2 MiB<br />包含 .NET 8 运行时
-            </p>
-            <div class="line">
-              <a
-                class="primary direct"
-                href="https://github.com/Maihou/QingSurface/releases/download/v1.3.4/QingSurface-1.3.4-Setup-x64.exe"
-                ><i class="win"></i>下载安装包</a
-              ><button class="outline" id="link">复制链接</button>
+      </div>
+      <div class="band">
+        <div class="feature-wrap">
+          <h2>一组资料，<br />随日程一起打开。</h2>
+          <p class="lead">
+            把散落的文字、链接、图片和文件存成资料集，关联到已有或新建的日程。点开日历里的附件，就能取回整组内容。
+          </p>
+          <div class="paper">
+            <div class="paper-top">
+              <b>项目会议</b><span>14:00 – 15:00</span>
             </div>
-          </div>
-          <div>
-            <img id="wizard" loading="lazy" alt="安装向导" />
-            <div class="line" id="install"></div>
+            <button id="openSet" aria-expanded="false" aria-controls="setList">
+              项目资料 <span>查看附件　＋</span>
+            </button>
+            <div id="setList" hidden></div>
           </div>
         </div>
-        <div class="faq">
-          <details>
-            <summary>如何验证安装包？</summary>
-            安装包未签名。请从本页链接的 GitHub Release 下载，使用 PowerShell 的
-            Get-FileHash 核对 SHA-256。<code
-              >bf5b73cae8afcf68e154d985b0ff3544796080c2caf60880418c01995ca1fce7</code
-            >
-          </details>
-          <details>
-            <summary>网页会读取桌面文件或剪贴板吗？</summary>
-            这里的交互使用示例数据，不读取你的文件或剪贴板。待办、标注和关联仅保留到刷新前。网页演示简化了部分操作，实际界面请见实机一览。
-          </details>
-          <details>
-            <summary>暂时清空桌面会删除文件吗？</summary>
-            演示中的清空只隐藏组件，再次点击即可恢复。客户端整理文件时，请先核对归类预览及目标位置。
-          </details>
+      </div>
+      <div class="feature-wrap lower">
+        <h2>常用工具，<br />留在桌面上。</h2>
+        <div id="toolShow">
+          <div id="toolChoices"></div>
+          <div class="exhibit" id="toolArt"></div>
         </div>
-      </section>
-    </main>
-    <footer class="wrap">
-      <a href="https://maihou.github.io/QingCrossing/">← QingCrossing</a
-      ><a href="https://github.com/Maihou/QingSurface/releases">版本记录 ↗</a
-      ><a href="#top">回到顶部 ↑</a>
-    </footer>
+        <div class="get">
+          <img src="assets/app.png" alt="" width="78" height="78" />
+          <h3>QingSurface</h3>
+          <p>Windows 11 x64　·　v1.3.4　·　84.2 MiB</p>
+          <div class="lineup">
+            <a class="primary" id="download"
+              ><i class="win"></i>下载 Windows 版</a
+            ><a href="#home" id="tryAgain">网页体验 ↑</a>
+          </div>
+        </div>
+      </div>
+    </div>
     <dialog>
-      <div class="bar"><b></b><button aria-label="关闭">✕</button></div>
-      <div id="body"></div>
+      <div id="title"></div>
+      <div id="content"></div>
     </dialog>
-    <div role="status" id="toast"></div>
+    <div id="toast" role="status"></div>
   </body>
 </html>
